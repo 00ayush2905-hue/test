@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What If — Anime Fan Edit Community</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #e63946;
+      --dark: #0d0d0d;
+      --card: #161616;
+      --border: #2a2a2a;
+      --text: #e0e0e0;
+      --muted: #888;
+      --accent: #ff4d6d;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--text); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 7rem 5% 5rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(230,57,70,0.12) 0%, transparent 70%);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(230,57,70,0.15);
+      border: 1px solid rgba(230,57,70,0.3);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--red);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: #555; }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      padding: 3rem 5%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat h3 { font-size: 2rem; font-weight: 900; color: var(--red); }
+    .stat p { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* SECTION COMMON */
+    section { padding: 5rem 5%; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      position: relative;
+    }
+    .step-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(230,57,70,0.15);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .step h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    /* PRICING */
+    #pricing { background: rgba(255,255,255,0.01); }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+    }
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      position: relative;
+    }
+    .plan.featured {
+      border-color: var(--red);
+      background: rgba(230,57,70,0.05);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .plan-name { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .plan-price { font-size: 2.4rem; font-weight: 900; margin: 0.5rem 0; }
+    .plan-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .plan-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .plan ul { list-style: none; padding: 0; margin-bottom: 1.8rem; }
+    .plan ul li {
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+    .plan ul li:last-child { border-bottom: none; }
+    .check { color: var(--red); font-weight: 700; flex-shrink: 0; }
+    .plan-btn {
+      display: block;
+      text-align: center;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .plan.featured .plan-btn { background: var(--red); color: #fff; }
+    .plan:not(.featured) .plan-btn { border: 1px solid var(--border); color: var(--text); }
+    .plan-btn:hover { opacity: 0.8; }
+
+    /* FAQ */
+    .faqs { max-width: 700px; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+      overflow: hidden;
+    }
+    summary {
+      padding: 1.1rem 1.4rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--red); font-size: 1.2rem; }
+    details[open] summary::after { content: '−'; }
+    details p {
+      padding: 0 1.4rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p { font-size: 0.85rem; color: var(--muted); }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 1.2rem;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s, transform 0.5s; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">What<span>If</span></div>
+    <div>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#pricing" class="nav-cta">Join Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">🎬 Anime Fan Edit Platform</div>
+    <h1>Your <em>What If</em> Stories,<br/>Edited & Shared.</h1>
+    <p>A platform built for the What If anime fan community — write fanfiction, edit clips, upload your stories, and reach thousands of fellow fans.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-primary">Get Early Access</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal"><h3>100%</h3><p>Fan Made Content</p></div>
+    <div class="stat reveal"><h3>∞</h3><p>Anime What If Stories</p></div>
+    <div class="stat reveal"><h3>1 Click</h3><p>Upload to YouTube</p></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">From idea to published video — the whole pipeline, built for anime editors and fanfic writers.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h4>Write Your Story</h4>
+        <p>Submit your What If fanfiction script — alternate timelines, crossovers, power-ups, anything.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h4>Edit with Clips</h4>
+        <p>Our editor tools help you match anime clips to your script — or upload your own edited video directly.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h4>Publish & Share</h4>
+        <p>Your video goes live on the platform and can be pushed directly to YouTube with one click.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h4>Grow Your Audience</h4>
+        <p>Get discovered by the What If community — earn subscribers, likes, and support from fans.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-label">Subscription Plans</div>
+    <h2 class="section-title">Simple Pricing</h2>
+    <p class="section-sub">Start free. Upgrade when you're ready to go serious with your content.</p>
+    <div class="plans">
+
+      <div class="plan reveal">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">₹0 <span>/ month</span></div>
+        <div class="plan-desc">Perfect for getting started and exploring the platform.</div>
+        <ul>
+          <li><span class="check">✓</span> Upload up to 3 videos/month</li>
+          <li><span class="check">✓</span> Basic clip editor access</li>
+          <li><span class="check">✓</span> Community profile page</li>
+          <li><span class="check">✓</span> Standard quality (720p)</li>
+          <li><span class="check">✓</span> Public story submissions</li>
+        </ul>
+        <a href="#" class="plan-btn">Get Started Free</a>
+      </div>
+
+      <div class="plan featured reveal">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Creator</div>
+        <div class="plan-price">₹99 <span>/ month</span></div>
+        <div class="plan-desc">For serious creators who want more reach and better tools.</div>
+        <ul>
+          <li><span class="check">✓</span> Unlimited video uploads</li>
+          <li><span class="check">✓</span> HD quality (1080p)</li>
+          <li><span class="check">✓</span> Priority YouTube sync</li>
+          <li><span class="check">✓</span> Advanced clip editor</li>
+          <li><span class="check">✓</span> Custom channel page</li>
+          <li><span class="check">✓</span> Creator badge on profile</li>
+          <li><span class="check">✓</span> Analytics dashboard</li>
+        </ul>
+        <a href="#" class="plan-btn">Start Creator Plan</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="plan-name">Pro Studio</div>
+        <div class="plan-price">₹249 <span>/ month</span></div>
+        <div class="plan-desc">For teams and power editors running a full What If channel.</div>
+        <ul>
+          <li><span class="check">✓</span> Everything in Creator</li>
+          <li><span class="check">✓</span> Team collaboration (3 editors)</li>
+          <li><span class="check">✓</span> Monetization tools</li>
+          <li><span class="check">✓</span> Sponsored slot priority</li>
+          <li><span class="check">✓</span> Direct platform support</li>
+          <li><span class="check">✓</span> Early access to new features</li>
+        </ul>
+        <a href="#" class="plan-btn">Go Pro Studio</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <div class="faqs">
+
+      <details class="reveal">
+        <summary>What kind of content can I upload?</summary>
+        <p>Any anime What If fanfiction — edited video essays, clip compilations with narration, animated shorts, alternate timeline stories. Content must be fan-made and follow community guidelines.</p>
+      </details>
+
+      <details class="reveal">
+        <summary>Do I need video editing experience?</summary>
+        <p>Nope. You can submit just the written story and our community editors can help bring it to life. Or use our built-in clip editor if you want to do it yourself.</p>
+      </details>
+
+      <details class="reveal">
+        <summary>Can I earn money from my videos?</summary>
+        <p>Yes — Pro Studio plan includes monetization tools. Fans can also directly support creators through tips and subscriptions on the platform.</p>
+      </details>
+
+      <details class="reveal">
+        <summary>Will my videos go on YouTube automatically?</summary>
+        <p>Creator and Pro Studio plans include YouTube sync. With one click, your video gets pushed to your connected YouTube channel with title, description, and tags auto-filled.</p>
+      </details>
+
+      <details class="reveal">
+        <summary>Is this only for a specific anime fandom?</summary>
+        <p>It started with the What If anime community on YouTube, but all anime fandoms are welcome — Naruto, One Piece, Dragon Ball, Attack on Titan, and more.</p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 WhatIf Community. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+      <a href="#">Discord</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
